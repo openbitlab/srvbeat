@@ -25,6 +25,7 @@ import urllib.parse
 
 import requests
 from requests.exceptions import ConnectionError
+from urllib3.exceptions import ReadTimeoutError
 
 
 class TelegramNotification:
@@ -50,6 +51,8 @@ class TelegramNotification:
             ).json()
         except ConnectionError as e:  # noqa: F841
             print("Conncetion error")
+        except ReadTimeoutError as e: # noqa: F841
+            print("ReadTimeout error")
 
     def format(self, name, string):
         return urllib.parse.quote("#" + name + " " + string)
