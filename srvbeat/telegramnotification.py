@@ -51,19 +51,25 @@ class TelegramNotification:
             ).json()
         except ConnectionError as e:  # noqa: F841
             print("Conncetion error")
-        except ReadTimeoutError as e: # noqa: F841
+        except ReadTimeoutError as e:  # noqa: F841
             print("ReadTimeout error")
+        except:  # noqa: F841
+            print("Unhandled exception")
 
     def format(self, name, string):
         return urllib.parse.quote("#" + name + " " + string)
 
     def getUpdates(self, offset=0, timeout=30):
-        # Long polling: the request blocks server-side until an update is
-        # available (up to `timeout` seconds) and returns immediately when one
-        # arrives, so commands are handled with minimal delay. `offset` acks
-        # already-processed updates so Telegram stops resending the backlog.
-        return requests.get(
-            f"https://api.telegram.org/bot{self.apiToken}/getUpdates",
-            params={"offset": offset, "timeout": timeout},
-            timeout=timeout + 10,
-        ).json()
+        # Long polling: the request blocks server-side until an update is available
+        try:
+            return requests.get(
+                f"https://api.telegram.org/bot{self.apiToken}/getUpdates",
+                params={"offset": offset, "timeout": timeout},
+                timeout=timeout + 10,
+            ).json()
+        except ConnectionError as e:  # noqa: F841
+            print("Conncetion error")
+        except ReadTimeoutError as e:  # noqa: F841
+            print("ReadTimeout error")
+        except:  # noqa: F841
+            print("Unhandled exception")
