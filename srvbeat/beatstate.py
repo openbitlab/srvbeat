@@ -203,7 +203,7 @@ class BeatState:
                 "lastMessage": message.data,
                 "lastBeat": time.time(),
                 "status": "online",
-                "callEnabled": True,
+                "callEnabled": False,
             }
 
         else:

@@ -135,8 +135,15 @@ def main():  # noqa: C901
             conn.sendall(b"pe")
             continue
 
-        if dd.token is None or dd.token != token:
-            print(f"Unauthorized beat from {addr} for node {dd.name}, rejecting")
+        if not isAuthorized(dd, token):
+            if not dd.token:
+                reason = f"missing token (proto {dd.proto}, old client?)"
+            else:
+                reason = (
+                    f"wrong token (got {len(dd.token)} chars, "
+                    + f"expected {len(token)})"
+                )
+            print(f"Unauthorized beat from {addr} for node {dd.name}: {reason}")
             conn.sendall(b"ae")
             continue
 
