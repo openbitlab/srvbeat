@@ -135,7 +135,7 @@ def main():  # noqa: C901
             conn.sendall(b"pe")
             continue
 
-        if dd.token is None or dd.token == token:
+        if dd.token is None or dd.token != token:
             print(f"Unauthorized beat from {addr} for node {dd.name}, rejecting")
             conn.sendall(b"ae")
             continue
