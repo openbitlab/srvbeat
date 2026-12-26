@@ -40,5 +40,5 @@ pip3 $verbosity install git+https://github.com/openbitlab/srvbeat.git@master#egg
 And put this line on /etc/crontab:
 
 ```
-* * * * * /usr/bin/srvbeat-client name host port >/dev/null 2>&1
+* * * * * /usr/bin/srvbeat-client name host port token >/dev/null 2>&1
 ```

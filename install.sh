@@ -2,6 +2,7 @@ name=$(hostname)
 branch="master"
 verbosity="-q"
 keepconf=false
+token=""
 
 install() {
     echo "[*] Installing beat server..."
@@ -17,6 +18,7 @@ print_help () {
  -n  --name <name> monitor name [default is the server hostname]
      --branch <name> name of the branch to use for the installation [default is master]
  -t  --telegram <chat_id> <token> telegram chat options (id and token) where the alerts will be sent [required]
+ -T  --token <token> token the clients must send to be accepted
  -v  --verbose enable verbose installation
  -k  --keep-conf keep the current /etc/srvbeat.conf"
 }
@@ -36,6 +38,7 @@ install_beat () {
         sed -i -e "s/^apiToken =.*/apiToken = \"$api_token\"/" $config_file
         sed -i -e "s/^chatId =.*/chatId = \"$chat_id\"/" $config_file
         sed -i -e "s/^name =.*/name = $name/" $config_file
+        sed -i -e "s/^token =.*/token = $token/" $config_file
     fi
 }
 
@@ -70,6 +73,17 @@ case $1 in
     -k|--keep-conf)
         keepconf=true
         shift # past argument
+    ;;
+    -T|--token)
+        if [[ -z $2 ]]
+        then
+            print_help
+            exit 1
+        else
+            token="$2"
+        fi
+        shift # past argument
+        shift # past value
     ;;
     --branch)
         if [[ -z $2 ]]

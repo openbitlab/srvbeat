@@ -1,6 +1,6 @@
 # MIT License
 
-# Copyright (c) 2023 Openbitlab Team
+# Copyright (c) 2023-2026 Openbitlab Team
 
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -48,6 +48,10 @@ def _linearize(e, cc={}, xx=""):
     return cc
 
 
+def isAuthorized(message, token):
+    return message.token is not None and message.token == token
+
+
 def main():  # noqa: C901
     cf = "/etc/srvbeat.conf"
     parser = argparse.ArgumentParser(description="Srvbeat")
@@ -63,6 +67,11 @@ def main():  # noqa: C901
     cc.optionxform = str
     cc.read(cf)
     conf = _linearize(cc)
+
+    token = conf["general"].get("token", "").strip()
+    if not token or "|" in token:
+        print("Missing or invalid 'token'")
+        sys.exit(1)
 
     # Setup telegram
     tg = TelegramNotification(conf)
@@ -124,6 +133,11 @@ def main():  # noqa: C901
         except:
             print(traceback.format_exc())
             conn.sendall(b"pe")
+            continue
+
+        if dd.token is None or dd.token == token:
+            print(f"Unauthorized beat from {addr} for node {dd.name}, rejecting")
+            conn.sendall(b"ae")
             continue
 
         # Handle message
